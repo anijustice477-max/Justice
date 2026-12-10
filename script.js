@@ -92,7 +92,7 @@
         `Company: ${fields.get("company") || "Not provided"}`,
         `Business type: ${fields.get("project_type")}`,
         `Goals: ${fields.get("message")}`
-      ].join("\\n");
+      ].join("\n");
       const whatsappUrl = "https://wa.me/2349160204935?text=" + encodeURIComponent(message);
       const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
       if (!opened) window.location.href = whatsappUrl;
