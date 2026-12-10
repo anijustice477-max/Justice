@@ -157,3 +157,18 @@ h1 span { color: var(--blue); }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Founder profile section */
+.about-section { padding: 88px 0; background: #f5f7fc; }
+.about-layout { display: grid; grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(32px, 7vw, 88px); }
+.about-photo-wrap { max-width: 360px; margin-inline: auto; overflow: hidden; border-radius: 22px; border: 7px solid #fff; box-shadow: 0 18px 50px rgba(17, 30, 65, .14); }
+.about-photo { display: block; width: 100%; height: auto; aspect-ratio: 280 / 374; object-fit: cover; object-position: center 25%; }
+.about-copy { max-width: 620px; }
+.about-copy h2 { margin: 0 0 18px; }
+.about-copy p:not(.eyebrow) { color: #4b5568; line-height: 1.75; }
+@media (max-width: 720px) {
+  .about-section { padding: 64px 0; }
+  .about-layout { grid-template-columns: 1fr; gap: 30px; }
+  .about-photo-wrap { width: min(78%, 300px); }
+  .about-copy { text-align: center; margin-inline: auto; }
+}
