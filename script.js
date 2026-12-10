@@ -76,13 +76,27 @@
   const year = document.querySelector("#year");
   if (year) year.textContent = new Date().getFullYear();
 
-  // The form remains service-ready without pretending to submit until configured.
+  // Send enquiry details to WhatsApp; the visitor reviews and sends the message.
   const form = document.querySelector("#contact-form");
   const note = document.querySelector("#form-note");
-  if (form && note && form.action.includes("REPLACE_WITH_YOUR_FORM_ID")) {
+  if (form && note) {
     form.addEventListener("submit", event => {
       event.preventDefault();
-      note.textContent = "Add your Formspree form ID in index.html to enable enquiry delivery.";
+      if (!form.reportValidity()) return;
+      const fields = new FormData(form);
+      const message = [
+        "Hello Justice Web, I would like to discuss a website.",
+        "",
+        `Name: ${fields.get("name")}`,
+        `Business email: ${fields.get("email")}`,
+        `Company: ${fields.get("company") || "Not provided"}`,
+        `Business type: ${fields.get("project_type")}`,
+        `Goals: ${fields.get("message")}`
+      ].join("\\n");
+      const whatsappUrl = "https://wa.me/2349160204935?text=" + encodeURIComponent(message);
+      const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      if (!opened) window.location.href = whatsappUrl;
+      note.textContent = "WhatsApp is opening with your enquiry. Review the message and press Send there.";
       note.setAttribute("role", "status");
     });
   }
