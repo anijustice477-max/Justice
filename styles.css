@@ -159,13 +159,13 @@ h1 span { color: var(--blue); }
 }
 
 /* Founder profile section */
-.about-section { padding: 88px 0; background: #f5f7fc; }
+.about-section { padding: 88px 0; background: #050505; color: #fff; }
 .about-layout { display: grid; grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(32px, 7vw, 88px); }
-.about-photo-wrap { max-width: 360px; margin-inline: auto; overflow: hidden; border-radius: 22px; border: 7px solid #fff; box-shadow: 0 18px 50px rgba(17, 30, 65, .14); }
-.about-photo { display: block; width: 100%; height: auto; aspect-ratio: 280 / 374; object-fit: cover; object-position: center 25%; }
+.about-photo-wrap { max-width: 360px; margin-inline: auto; padding: 10px; overflow: hidden; border-radius: 22px; border: 1px solid #292929; background: #000; box-shadow: 0 20px 55px rgba(0, 0, 0, .4); }
+.about-photo { display: block; width: 100%; height: auto; aspect-ratio: 280 / 374; object-fit: cover; object-position: center 25%; border-radius: 13px; background: #000; }
 .about-copy { max-width: 620px; }
-.about-copy h2 { margin: 0 0 18px; }
-.about-copy p:not(.eyebrow) { color: #4b5568; line-height: 1.75; }
+.about-copy h2 { margin: 0 0 18px; color: #fff; }
+.about-copy p:not(.eyebrow) { color: #d0d0d0; line-height: 1.75; }
 @media (max-width: 720px) {
   .about-section { padding: 64px 0; }
   .about-layout { grid-template-columns: 1fr; gap: 30px; }
