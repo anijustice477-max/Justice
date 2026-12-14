@@ -28,6 +28,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .nav-wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 21px var(--font-display); white-space: nowrap; }
 .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 8px; color: #fff; background: var(--blue); font-size: 25px; line-height: 1; }
+.brand-mark svg { display: block; width: 29px; height: 29px; }
 .primary-nav { display: flex; align-items: center; gap: clamp(15px, 2.2vw, 32px); }
 .primary-nav > a:not(.button), .site-footer nav a { color: var(--muted); font-size: 14px; font-weight: 600; transition: color .2s ease; }
 .primary-nav > a:hover, .site-footer nav a:hover { color: var(--blue); }
