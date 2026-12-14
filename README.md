@@ -22,3 +22,13 @@ The portfolio cards are illustrative design concepts. Replace concept names, cop
 - Confirm all third-party project images are available and appropriately licensed.
 - Test the navigation, filters and enquiry flow on mobile and desktop.
 - Update the canonical and social-preview URLs if the production domain changes.
+
+
+## Justice Web AI assistant
+The site includes a chat interface backed by the Vercel serverless function at `/api/chat`. To enable live AI replies:
+1. Create an API key in your OpenAI developer account.
+2. In the Vercel project, open **Settings → Environment Variables**.
+3. Add `OPENAI_API_KEY` with the secret key as its value for Production (and Preview if desired).
+4. Redeploy the site. Keep the key in Vercel only; never put it in HTML or browser JavaScript.
+
+The assistant is configured to answer questions about Justice Web's services, process, illustrative portfolio concepts and contact options. It does not make binding quotes or claim illustrative portfolio concepts are verified client projects.
