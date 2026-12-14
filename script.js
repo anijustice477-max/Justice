@@ -101,3 +101,68 @@
     });
   }
 })();
+
+
+/* AI chat assistant — requests are handled by the serverless /api/chat endpoint. */
+(() => {
+  const launcher = document.querySelector("#jw-chat-launcher");
+  const panel = document.querySelector("#jw-chat-panel");
+  const close = document.querySelector("#jw-chat-close");
+  const form = document.querySelector("#jw-chat-form");
+  const input = document.querySelector("#jw-chat-input");
+  const messages = document.querySelector("#jw-chat-messages");
+  if (!launcher || !panel || !form || !input || !messages) return;
+
+  const history = [];
+  const addMessage = (role, text, extraClass = "") => {
+    const item = document.createElement("div");
+    item.className = "jw-chat-message " + role + (extraClass ? " " + extraClass : "");
+    item.textContent = text;
+    messages.appendChild(item);
+    messages.scrollTop = messages.scrollHeight;
+    return item;
+  };
+
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    launcher.setAttribute("aria-expanded", String(open));
+    if (open) input.focus();
+  };
+  launcher.addEventListener("click", () => setOpen(panel.hidden));
+  close?.addEventListener("click", () => { setOpen(false); launcher.focus(); });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message) return;
+    addMessage("user", message);
+    history.push({ role: "user", content: message });
+    input.value = "";
+    input.disabled = true;
+    const submit = form.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    const pending = addMessage("assistant", "Thinking…", "status");
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message, history: history.slice(-8, -1) })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "The assistant is temporarily unavailable.");
+      pending.remove();
+      const answer = data.reply || "I couldn't prepare an answer just now. Please contact Ani directly.";
+      addMessage("assistant", answer);
+      history.push({ role: "assistant", content: answer });
+      if (history.length > 12) history.splice(0, history.length - 12);
+    } catch (error) {
+      pending.remove();
+      addMessage("assistant", error.message || "Sorry, I couldn't connect. Please try again or contact us on WhatsApp.");
+    } finally {
+      input.disabled = false;
+      submit.disabled = false;
+      input.focus();
+    }
+  });
+})();
