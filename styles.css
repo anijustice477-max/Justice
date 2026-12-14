@@ -264,7 +264,7 @@ h1 span { color: var(--blue); }
   width: 42px;
   height: 42px;
   flex: 0 0 42px;
-  background: url("https://cdn.simpleicons.org/google/4285F4") center / contain no-repeat;
+  background: url("https://antigravity.google/assets/image/brand/antigravity-icon__full-color.svg") center / contain no-repeat;
 }
 .tools-marquee .marquee-group i {
   color: var(--blue);
