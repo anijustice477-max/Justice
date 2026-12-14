@@ -172,3 +172,49 @@ h1 span { color: var(--blue); }
   .about-photo-wrap { width: min(78%, 300px); }
   .about-copy { text-align: center; margin-inline: auto; }
 }
+
+
+/* Animated service marquee */
+.marquee-strip {
+  overflow: hidden;
+  padding: 19px 0;
+  border-block: 1px solid #dce4f5;
+  background: #f5f7fc;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: justice-marquee 34s linear infinite;
+  will-change: transform;
+}
+.marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(24px, 4vw, 54px);
+  padding-right: clamp(24px, 4vw, 54px);
+  white-space: nowrap;
+}
+.marquee-group span {
+  color: #17213a;
+  font: 800 12px/1.4 var(--font-display);
+  letter-spacing: .13em;
+}
+.marquee-group i {
+  color: var(--blue);
+  font-size: 17px;
+  font-style: normal;
+}
+.marquee-strip:hover .marquee-track { animation-play-state: paused; }
+@keyframes justice-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 640px) {
+  .marquee-strip { padding: 15px 0; }
+  .marquee-track { animation-duration: 27s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee-group[aria-hidden="true"] { display: none; }
+}
