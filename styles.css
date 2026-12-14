@@ -1,12 +1,12 @@
 /* Justice Web — edit these variables to change the site-wide theme. */
 :root {
-  --blue: #0037b0;
-  --blue-bright: #1d4ed8;
+  --blue: #16803c;
+  --blue-bright: #22a447;
   --ink: #11131b;
   --muted: #555b6b;
   --line: #d9dce7;
   --surface: #ffffff;
-  --surface-soft: #f5f7fc;
+  --surface-soft: #f3f8f4;
   --dark: #11131b;
   --font-display: "Red Hat Display", sans-serif;
   --font-body: "Instrument Sans", sans-serif;
@@ -32,15 +32,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .primary-nav > a:not(.button), .site-footer nav a { color: var(--muted); font-size: 14px; font-weight: 600; transition: color .2s ease; }
 .primary-nav > a:hover, .site-footer nav a:hover { color: var(--blue); }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 13px 22px; border: 0; border-radius: 7px; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
-.button:hover { background: var(--blue-bright); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,55,176,.2); }
-.button:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #84a9ff; outline-offset: 3px; }
+.button:hover { background: var(--blue-bright); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(22,128,60,.2); }
+.button:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #80c995; outline-offset: 3px; }
 .button-small { min-height: 44px; padding: 10px 16px; font-size: 13px; }
 .menu-toggle { display: none; width: 46px; height: 44px; border: 1px solid var(--line); border-radius: 7px; background: #fff; padding: 10px; cursor: pointer; }
 .menu-toggle span { display: block; height: 2px; width: 100%; margin: 5px 0; background: var(--ink); transition: transform .2s ease, opacity .2s ease; }
 .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
-.page-hero { padding: 78px 0 66px; background: linear-gradient(110deg, #fff 55%, #f1f4fc 100%); }
+.page-hero { padding: 78px 0 66px; background: linear-gradient(110deg, #fff 55%, #f1f8f2 100%); }
 .eyebrow { margin: 0 0 13px; color: var(--blue); font-size: 11px; line-height: 1.4; letter-spacing: .14em; font-weight: 800; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; letter-spacing: -.035em; }
@@ -71,7 +71,7 @@ h1 span { color: var(--blue); }
 .projects-top > p { font-variant-numeric: tabular-nums; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
 .project-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: #fff; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-.project-card:hover { transform: translateY(-5px); border-color: #9db5ed; box-shadow: var(--shadow); }
+.project-card:hover { transform: translateY(-5px); border-color: #9bc9a8; box-shadow: var(--shadow); }
 .project-card[hidden] { display: none; }
 .project-card > img { aspect-ratio: 4 / 3; object-fit: cover; background: #e8ebf2; }
 .project-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 22px; }
@@ -92,7 +92,7 @@ h1 span { color: var(--blue); }
 .step p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
 .contact-section { padding: 80px 0; background: var(--dark); color: #fff; }
 .contact-layout { display: grid; grid-template-columns: 1fr .85fr; gap: clamp(36px, 7vw, 90px); align-items: start; }
-.contact-copy .eyebrow { color: #9db8ff; }
+.contact-copy .eyebrow { color: #9bd8aa; }
 .contact-copy h2 { color: #fff; }
 .contact-copy > p:not(.eyebrow) { max-width: 500px; color: #c7cbd5; }
 .contact-phone { display: inline-block; margin-top: 14px; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
@@ -178,8 +178,8 @@ h1 span { color: var(--blue); }
 .marquee-strip {
   overflow: hidden;
   padding: 19px 0;
-  border-block: 1px solid #dce4f5;
-  background: #f5f7fc;
+  border-block: 1px solid #dce9df;
+  background: #f3f8f4;
 }
 .marquee-track {
   display: flex;
@@ -196,7 +196,7 @@ h1 span { color: var(--blue); }
   white-space: nowrap;
 }
 .marquee-group span {
-  color: #17213a;
+  color: #11131b;
   font: 800 12px/1.4 var(--font-display);
   letter-spacing: .13em;
 }
