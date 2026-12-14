@@ -218,3 +218,62 @@ h1 span { color: var(--blue); }
   .marquee-track { animation: none; }
   .marquee-group[aria-hidden="true"] { display: none; }
 }
+
+
+/* Tool logo marquee: icon-only logos while retaining accessible tool names. */
+.tools-marquee .marquee-group span:not(:first-child) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  overflow: hidden;
+  color: transparent;
+  font-size: 0;
+  letter-spacing: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.tools-marquee .marquee-group span:nth-of-type(2) {
+  background-image: url("https://cdn.simpleicons.org/google/4285F4");
+}
+.tools-marquee .marquee-group span:nth-of-type(3) {
+  background-image: url("https://cdn.simpleicons.org/html5/E34F26");
+}
+.tools-marquee .marquee-group span:nth-of-type(4) {
+  background-image: url("https://cdn.simpleicons.org/css3/1572B6");
+}
+.tools-marquee .marquee-group span:nth-of-type(5) {
+  background-image: url("https://cdn.simpleicons.org/javascript/F7DF1E");
+}
+.tools-marquee .marquee-group span:nth-of-type(6) {
+  background-image: url("https://cdn.simpleicons.org/github/181717");
+}
+.tools-marquee .marquee-group span:nth-of-type(7) {
+  background-image: url("https://cdn.simpleicons.org/vercel/000000");
+}
+.tools-marquee .marquee-group span:nth-of-type(8) {
+  background-image: url("https://cdn.simpleicons.org/openai/000000");
+}
+/* Google Antigravity is added after ChatGPT in both duplicated groups. */
+.tools-marquee .marquee-group::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  background: url("https://cdn.simpleicons.org/google/4285F4") center / contain no-repeat;
+}
+.tools-marquee .marquee-group i {
+  color: var(--blue);
+}
+@media (max-width: 640px) {
+  .tools-marquee .marquee-group span:not(:first-child),
+  .tools-marquee .marquee-group::after {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+}
