@@ -166,3 +166,41 @@
     }
   });
 })();
+
+
+/* Browser-voiced introduction to Justice Web */
+(() => {
+  const play = document.querySelector("#talking-play");
+  const visual = document.querySelector("#talking-visual");
+  const subtitle = document.querySelector("#talking-subtitle");
+  const status = document.querySelector("#talking-status");
+  const title = document.querySelector("#talking-slide-title");
+  const copy = document.querySelector("#talking-slide-copy");
+  if (!play || !visual || !subtitle || !status || !title || !copy) return;
+  const scenes = [
+    { title: "Your work deserves<br>a stronger website.", copy: "Professional websites for construction and remodeling businesses.", line: "Welcome to Justice Web, where great work gets a professional online presence." },
+    { title: "Show every detail<br>of your projects.", copy: "Present kitchens, bathrooms, homes and commercial spaces with clear project galleries.", line: "We help contractors and remodeling companies showcase their projects with beautiful, organized galleries." },
+    { title: "Build trust before<br>the first call.", copy: "Clear services, helpful information and mobile-friendly layouts.", line: "A well-structured website helps visitors understand your services, learn about your business and feel confident reaching out." },
+    { title: "Make it easier<br>to get enquiries.", copy: "Simple contact paths that help visitors take the next step.", line: "Justice Web focuses on professional design, responsive layouts and clear enquiry paths, so potential customers can contact you." },
+    { title: "Let’s build your<br>online presence.", copy: "Justice Web · Website design by Ani Justice.", line: "If you are a general contractor or remodeling business looking for a better website, explore the work and get in touch with Justice Web. Thank you for watching." }
+  ];
+  let index = 0;
+  let utterance = null;
+  const supported = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const renderScene = (scene) => { title.innerHTML = scene.title; copy.textContent = scene.copy; subtitle.textContent = scene.line; };
+  const stop = () => { if (supported) window.speechSynthesis.cancel(); utterance = null; visual.classList.remove("is-playing"); play.setAttribute("aria-pressed", "false"); play.innerHTML = '<span aria-hidden="true">▶</span> Play introduction'; status.textContent = "READY TO PLAY"; };
+  const next = () => {
+    if (index >= scenes.length) { stop(); index = 0; renderScene(scenes[0]); return; }
+    const scene = scenes[index++]; renderScene(scene);
+    utterance = new SpeechSynthesisUtterance(scene.line);
+    utterance.rate = 0.96; utterance.pitch = 1; utterance.onend = () => { if (play.getAttribute("aria-pressed") === "true") next(); };
+    utterance.onerror = () => { stop(); status.textContent = "AUDIO UNAVAILABLE IN THIS BROWSER"; };
+    window.speechSynthesis.speak(utterance);
+  };
+  play.addEventListener("click", () => {
+    if (!supported) { status.textContent = "VOICE PLAYBACK IS NOT SUPPORTED IN THIS BROWSER"; subtitle.textContent = "Your browser does not support spoken playback. You can still read the introduction above."; return; }
+    if (play.getAttribute("aria-pressed") === "true") { stop(); return; }
+    window.speechSynthesis.cancel(); index = 0; play.setAttribute("aria-pressed", "true"); play.innerHTML = '<span aria-hidden="true">Ⅱ</span> Stop introduction'; status.textContent = "NOW PLAYING"; visual.classList.add("is-playing"); next();
+  });
+  window.addEventListener("pagehide", stop);
+})();
