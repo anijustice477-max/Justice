@@ -159,50 +159,85 @@
     </section>
 
 
-    <!-- Before & After Transformation Carousel -->
-    <section class="transformation-section" id="transformations" aria-labelledby="transformations-title">
+    <!-- Premium featured project carousel -->
+    <section class="jw-showcase" id="transformations" aria-labelledby="jw-showcase-title">
       <div class="container">
-        <div class="transformation-heading">
+        <div class="jw-showcase-heading">
           <div>
-            <p class="eyebrow">THE POWER OF A TRANSFORMATION</p>
-            <h2 id="transformations-title">Imagine what your space could become.</h2>
-            <p class="transformation-intro">Explore renovation concepts by room. Drag each comparison to reveal the change, then imagine what a thoughtful redesign could do for your home.</p>
+            <p class="eyebrow">PROJECT SHOWCASE</p>
+            <h2 id="jw-showcase-title">Spaces transformed.<br><span>Quality that speaks.</span></h2>
+            <p>Explore project concepts for kitchens, bathrooms, home improvements and more.</p>
           </div>
-          <div class="transformation-controls">
-            <button class="transformation-arrow" id="transformation-prev" type="button" aria-label="Previous transformations">←</button>
-            <button class="transformation-arrow is-next" id="transformation-next" type="button" aria-label="Next transformations">→</button>
-          </div>
+          <a class="button jw-showcase-cta" href="#contact">Start your project <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="transformation-filters" id="transformation-filters" role="group" aria-label="Filter transformations by room">
-          <button type="button" class="transformation-filter is-active" data-room="All" aria-pressed="true">All</button>
-          <button type="button" class="transformation-filter" data-room="Living Room" aria-pressed="false">Living Room</button>
-          <button type="button" class="transformation-filter" data-room="Kitchen" aria-pressed="false">Kitchen</button>
-          <button type="button" class="transformation-filter" data-room="Bathroom" aria-pressed="false">Bathroom</button>
-          <button type="button" class="transformation-filter" data-room="Toilet" aria-pressed="false">Toilet</button>
-          <button type="button" class="transformation-filter" data-room="Garden" aria-pressed="false">Garden</button>
-          <button type="button" class="transformation-filter" data-room="Bedroom" aria-pressed="false">Bedroom</button>
-        </div>
+        <div class="jw-carousel" id="jwCarousel" aria-roledescription="carousel" aria-label="Featured remodeling project concepts" tabindex="0">
+          <div class="jw-track" id="jwTrack" aria-live="off">
+            <article class="jw-slide is-active" aria-roledescription="slide" aria-label="1 of 4">
+              <img class="jw-slide-image" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1800&q=85" alt="Contemporary kitchen with bright cabinetry and a stone island" fetchpriority="high" decoding="async">
+              <div class="jw-slide-overlay"></div>
+              <div class="jw-slide-content">
+                <span class="jw-project-tag">KITCHEN REMODELING · CONCEPT</span>
+                <h3>A kitchen made<br>for living.</h3>
+                <p>Showcase thoughtful layouts, custom cabinetry and inviting spaces designed around everyday life.</p>
+                <a href="#contact" class="jw-project-button">View Project <span aria-hidden="true">↗</span></a>
+              </div>
+              <span class="jw-slide-number">01 / 04</span>
+            </article>
 
-        <div class="transformation-track" id="transformation-track" aria-live="polite"></div>
-        <div class="transformation-footer">
-          <span id="transformation-count">6 transformation concepts</span>
-          <span class="transformation-hint">Swipe or use the arrows to explore <span aria-hidden="true">→</span></span>
-        </div>
-        <p class="transformation-disclaimer">These are illustrative gallery concepts using placeholder imagery, not verified before-and-after client projects. Replace them with your own approved project photos before describing them as completed work.</p>
-      </div>
-    </section>
+            <article class="jw-slide" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+              <img class="jw-slide-image" loading="lazy" decoding="async" src="https://construx-cyprus.com/assets/images/bathroom-renovation-cyprus/bathroom-renovation-cyprus-hero.jpg" alt="Finished bathroom renovation with tiled walk-in shower">
+              <div class="jw-slide-overlay"></div>
+              <div class="jw-slide-content">
+                <span class="jw-project-tag">BATHROOM RENOVATION · CONCEPT</span>
+                <h3>Every detail<br>has a purpose.</h3>
+                <p>Bring fixtures, tilework and considered finishes into focus with a clear project story.</p>
+                <a href="#contact" class="jw-project-button">View Project <span aria-hidden="true">↗</span></a>
+              </div>
+              <span class="jw-slide-number">02 / 04</span>
+            </article>
 
-    <section class="transformation-cta" aria-label="Start your own transformation">
-      <div class="container">
-        <div class="transformation-cta-inner">
-          <div>
-            <p class="eyebrow">YOUR SPACE. YOUR VISION.</p>
-            <h2>Ready to create a space you’ll love?</h2>
-            <p>Tell us what you want to change. Let’s talk about the possibilities for your next renovation.</p>
+            <article class="jw-slide" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+              <img class="jw-slide-image" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1800&q=85" alt="Residential home with an integrated addition and landscaped exterior">
+              <div class="jw-slide-overlay"></div>
+              <div class="jw-slide-content">
+                <span class="jw-project-tag">HOME ADDITIONS · CONCEPT</span>
+                <h3>Room to grow.<br>Built around you.</h3>
+                <p>Present additions and design-build services with imagery that helps homeowners picture what is possible.</p>
+                <a href="#contact" class="jw-project-button">View Project <span aria-hidden="true">↗</span></a>
+              </div>
+              <span class="jw-slide-number">03 / 04</span>
+            </article>
+
+            <article class="jw-slide" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+              <img class="jw-slide-image" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1695550056778-de79c8cd909e?auto=format&fit=crop&w=1800&q=85" alt="Outdoor deck and entertaining area in a landscaped garden">
+              <div class="jw-slide-overlay"></div>
+              <div class="jw-slide-content">
+                <span class="jw-project-tag">OUTDOOR LIVING · CONCEPT</span>
+                <h3>Make more<br>of the outdoors.</h3>
+                <p>Show the details of decks, outdoor spaces and improvements that extend the way people live.</p>
+                <a href="#contact" class="jw-project-button">View Project <span aria-hidden="true">↗</span></a>
+              </div>
+              <span class="jw-slide-number">04 / 04</span>
+            </article>
           </div>
-          <a class="button" href="#contact">Talk about your project <span aria-hidden="true">→</span></a>
+
+          <div class="jw-carousel-controls">
+            <div class="jw-progress" id="jwProgress" aria-hidden="true"><span></span></div>
+            <div class="jw-controls-right">
+              <div class="jw-dots" id="jwDots" role="group" aria-label="Choose a featured project">
+                <button class="jw-dot is-active" type="button" aria-label="Go to project 1" aria-current="true"></button>
+                <button class="jw-dot" type="button" aria-label="Go to project 2"></button>
+                <button class="jw-dot" type="button" aria-label="Go to project 3"></button>
+                <button class="jw-dot" type="button" aria-label="Go to project 4"></button>
+              </div>
+              <button class="jw-arrow" id="jwPrev" type="button" aria-label="Previous project">←</button>
+              <button class="jw-arrow" id="jwNext" type="button" aria-label="Next project">→</button>
+              <button class="jw-pause" id="jwPause" type="button" aria-label="Pause automatic slideshow">Ⅱ</button>
+            </div>
+          </div>
         </div>
+        <p class="jw-demo-note">Illustrative portfolio concepts. Replace sample photography with approved project images before presenting work as completed client projects.</p>
       </div>
     </section>
 
