@@ -304,3 +304,18 @@
   range.addEventListener("input", update);
   update();
 })();
+
+
+/* Duplicate the logo group once to create a seamless half-track loop. */
+(() => {
+  const track = document.querySelector("#toolsLogoTrack");
+  if (!track || track.dataset.cloned === "true") return;
+  const original = track.querySelector(".tools-logo-group");
+  if (!original) return;
+  const clone = original.cloneNode(true);
+  clone.setAttribute("aria-hidden","true");
+  clone.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+  clone.querySelectorAll("img").forEach(img => img.alt = "");
+  track.appendChild(clone);
+  track.dataset.cloned = "true";
+})();
