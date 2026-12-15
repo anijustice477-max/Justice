@@ -204,3 +204,140 @@
   });
   window.addEventListener("pagehide", stop);
 })();
+
+
+/* Before & After Transformation Carousel */
+(() => {
+  const track = document.querySelector("#transformation-track");
+  const filters = document.querySelector("#transformation-filters");
+  if (!track || !filters) return;
+
+  // Replace these sample image URLs and descriptions with real, approved project assets.
+  // Add a new category button in index.html and use the exact same category name here.
+  const transformations = [
+    {
+      room: "Living Room",
+      title: "A More Welcoming Living Space",
+      story: "A dated room concept refreshed with a brighter layout, balanced finishes and a more inviting feel.",
+      metric: "Room Refresh",
+      time: "Concept project",
+      before: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
+      after: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+    },
+    {
+      room: "Kitchen",
+      title: "Modern Minimalist Kitchen Overhaul",
+      story: "An older kitchen concept reimagined with a cleaner visual style, contemporary finishes and a more functional feel.",
+      metric: "Full Remodel Concept",
+      time: "Concept project",
+      before: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1000&q=85",
+      after: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85"
+    },
+    {
+      room: "Bathroom",
+      title: "A Calm, Contemporary Bathroom",
+      story: "A traditional bathroom concept given a fresh look with modern surfaces, clean lines and a spa-inspired mood.",
+      metric: "Bathroom Refresh",
+      time: "Concept project",
+      before: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1000&q=85",
+      after: "https://images.unsplash.com/photo-1629079447777-1e605162dc8d?auto=format&fit=crop&w=1000&q=85"
+    },
+    {
+      room: "Toilet",
+      title: "A Smart Refresh for a Small Space",
+      story: "A compact toilet concept styled to feel cleaner, more considered and easier to maintain.",
+      metric: "Small-Space Update",
+      time: "Concept project",
+      before: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=85",
+      after: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=85"
+    },
+    {
+      room: "Garden",
+      title: "An Outdoor Space Made to Unwind",
+      story: "An underused garden concept reworked into a welcoming outdoor retreat for relaxing and entertaining.",
+      metric: "Outdoor Refresh",
+      time: "Concept project",
+      before: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85",
+      after: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85"
+    },
+    {
+      room: "Bedroom",
+      title: "A Softer, More Restful Bedroom",
+      story: "A simple bedroom concept transformed with warm textures, a calmer palette and a more cohesive look.",
+      metric: "Bedroom Makeover",
+      time: "Concept project",
+      before: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=85",
+      after: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85"
+    }
+  ];
+
+  let activeRoom = "All";
+
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[char]));
+
+  function renderCards() {
+    const visible = activeRoom === "All"
+      ? transformations
+      : transformations.filter(item => item.room === activeRoom);
+
+    track.innerHTML = visible.map((item, index) => `
+      <article class="transformation-card">
+        <div class="transformation-compare" style="--split:50%">
+          <img src="${escapeHtml(item.after)}" alt="After concept: ${escapeHtml(item.title)}" loading="lazy">
+          <div class="transformation-before">
+            <img src="${escapeHtml(item.before)}" alt="Before concept: ${escapeHtml(item.title)}" loading="lazy">
+          </div>
+          <span class="transformation-label before">BEFORE</span>
+          <span class="transformation-label after">AFTER</span>
+          <span class="transformation-divider"></span>
+          <span class="transformation-knob" aria-hidden="true">↔</span>
+          <input class="transformation-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after for ${escapeHtml(item.title)}">
+        </div>
+        <div class="transformation-card-body">
+          <span class="transformation-category">${escapeHtml(item.room)}</span>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.story)}</p>
+          <div class="transformation-metrics">
+            <span>✓ ${escapeHtml(item.metric)}</span>
+            <span>◷ ${escapeHtml(item.time)}</span>
+          </div>
+          <a class="transformation-card-link" href="#contact">Get a similar look <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    `).join("");
+
+    const count = document.querySelector("#transformation-count");
+    if (count) count.textContent = `${visible.length} transformation ${visible.length === 1 ? "concept" : "concepts"}`;
+    track.scrollTo({ left: 0, behavior: "smooth" });
+
+    track.querySelectorAll(".transformation-compare").forEach(comparison => {
+      const range = comparison.querySelector(".transformation-range");
+      const update = () => comparison.style.setProperty("--split", range.value + "%");
+      range.addEventListener("input", update);
+      update();
+    });
+  }
+
+  filters.addEventListener("click", event => {
+    const button = event.target.closest("[data-room]");
+    if (!button) return;
+    activeRoom = button.dataset.room;
+    filters.querySelectorAll("[data-room]").forEach(item => {
+      const selected = item === button;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    renderCards();
+  });
+
+  document.querySelector("#transformation-next")?.addEventListener("click", () => {
+    track.scrollBy({ left: track.clientWidth * .85, behavior: "smooth" });
+  });
+  document.querySelector("#transformation-prev")?.addEventListener("click", () => {
+    track.scrollBy({ left: -track.clientWidth * .85, behavior: "smooth" });
+  });
+
+  renderCards();
+})();
