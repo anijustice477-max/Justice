@@ -293,3 +293,14 @@
   showSlide(0);
   startAutoplay();
 })();
+
+
+/* Accessible interactive before-and-after image reveal */
+(() => {
+  const compare = document.querySelector("#jwCompare");
+  const range = document.querySelector("#jwCompareRange");
+  if (!compare || !range) return;
+  const update = () => compare.style.setProperty("--compare-position", range.value + "%");
+  range.addEventListener("input", update);
+  update();
+})();
