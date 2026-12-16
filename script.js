@@ -295,14 +295,50 @@
 })();
 
 
-/* Accessible interactive before-and-after image reveal */
+/* Before-and-after gallery: category filters, swipe/scroll and individual reveal sliders */
 (() => {
-  const compare = document.querySelector("#jwCompare");
-  const range = document.querySelector("#jwCompareRange");
-  if (!compare || !range) return;
-  const update = () => compare.style.setProperty("--compare-position", range.value + "%");
-  range.addEventListener("input", update);
-  update();
+  const viewport = document.querySelector("#jwGalleryViewport");
+  const track = document.querySelector("#jwGalleryTrack");
+  if (!viewport || !track) return;
+  const cards = [...track.querySelectorAll(".jw-compare-card")];
+  const filters = [...document.querySelectorAll("[data-compare-filter]")];
+  const count = document.querySelector("#jwGalleryCount");
+  const previous = document.querySelector("#jwGalleryPrev");
+  const next = document.querySelector("#jwGalleryNext");
+
+  track.querySelectorAll(".jw-card-range").forEach(range => {
+    const compare = range.closest(".jw-card-compare");
+    const update = () => compare.style.setProperty("--compare-position", range.value + "%");
+    range.addEventListener("input", update);
+    update();
+  });
+
+  function visibleCards() { return cards.filter(card => !card.hidden); }
+  function updateCount() {
+    const total = visibleCards().length;
+    if (count) count.textContent = `Showing ${total} illustrative ${total === 1 ? "concept" : "concepts"}`;
+  }
+  filters.forEach(button => button.addEventListener("click", () => {
+    const category = button.dataset.compareFilter;
+    filters.forEach(item => {
+      const active = item === button;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    cards.forEach(card => { card.hidden = category !== "all" && card.dataset.compareCategory !== category; });
+    viewport.scrollTo({ left: 0, behavior: "smooth" });
+    updateCount();
+  }));
+
+  function scrollByCard(direction) {
+    const first = visibleCards()[0];
+    if (!first) return;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 18;
+    viewport.scrollBy({ left: direction * (first.getBoundingClientRect().width + gap), behavior: "smooth" });
+  }
+  previous?.addEventListener("click", () => scrollByCard(-1));
+  next?.addEventListener("click", () => scrollByCard(1));
+  updateCount();
 })();
 
 
