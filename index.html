@@ -34,6 +34,7 @@
   }
   </script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hero-motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,6 +67,28 @@
         <div class="hero-actions">
           <a class="button" href="#contact">Get a website consultation <span aria-hidden="true">→</span></a>
           <a class="text-link" href="#portfolio">Explore project concepts <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-motion" id="hero-motion" aria-label="Animated architectural illustration showing a house blueprint becoming a finished home">
+          <div class="hero-motion-glow"></div><div class="hero-motion-grid"></div>
+          <div class="hero-motion-orbit hero-motion-orbit-one"></div><div class="hero-motion-orbit hero-motion-orbit-two"></div>
+          <div class="hero-motion-scene">
+            <div class="hero-motion-blueprint">
+              <span class="hero-motion-label">DESIGN / 01</span>
+              <svg viewBox="0 0 520 390" role="img" aria-label="Architectural house blueprint drawing">
+                <defs><linearGradient id="blueprintStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ee8ff"/><stop offset="1" stop-color="#3a8dff"/></linearGradient></defs>
+                <g fill="none" stroke="url(#blueprintStroke)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+                  <path class="draw-line" d="M83 181 260 70 438 181"/><path class="draw-line" d="M111 166v151h298V166"/><path class="draw-line" d="M83 181v158h355V181"/><path class="draw-line" d="M260 70v247"/><path class="draw-line" d="M111 166 260 260l149-94"/><path class="draw-line" d="M111 317 260 390l149-73" opacity=".55"/>
+                  <path class="draw-line" d="M166 198v-60l48-30 46 30v60"/><path class="draw-line" d="M166 198h94"/><path class="draw-line" d="M300 198v-60l48-30 48 30v60"/><path class="draw-line" d="M300 198h96"/><path class="draw-line" d="M220 317v-84h80v84"/><path class="draw-line" d="M260 233v84"/><path class="draw-line" d="M138 224h52v48h-52zM330 224h52v48h-52z"/><path class="draw-line" d="M138 248h52M164 224v48M330 248h52M356 224v48"/><path class="draw-line" d="M70 181h-28m28 0-8-7m8 7-8 7M450 181h28m-28 0 8-7m-8 7 8 7"/><path class="draw-line" d="M260 48V22m0 26-7-8m7 8 7-8"/>
+                </g>
+                <g fill="#9eeaff" font-family="monospace" font-size="10" opacity=".9"><text x="34" y="168">NORTH ELEVATION</text><text x="374" y="211">3.8m</text><text x="266" y="35">+4.2m</text></g>
+              </svg>
+              <span class="hero-motion-blueprint-foot">CONCEPT / STRUCTURE / DETAIL</span>
+            </div>
+            <div class="hero-motion-finished"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Modern completed home with warm architectural lighting" loading="eager" decoding="async"><div class="hero-motion-finished-shade"></div><span class="hero-motion-finished-tag"><i></i> BUILT TO INSPIRE</span></div>
+          </div>
+          <div class="hero-motion-caption"><span class="hero-motion-caption-dot"></span><span>FROM BLUEPRINT</span><b>→</b><span>TO BUILT</span></div>
+          <div class="hero-motion-float hero-motion-float-top"><span>✳</span><div><b>Thoughtful design</b><small>Every detail considered</small></div></div>
+          <div class="hero-motion-float hero-motion-float-bottom"><span>↗</span><div><b>Built for impact</b><small>Craftsmanship on display</small></div></div>
         </div>
       </div>
     </section>
@@ -532,5 +555,6 @@
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.9 3 3.1 8.72 3.1 15.77c0 2.24.6 4.43 1.75 6.36L3 29l7.1-1.85a13.1 13.1 0 0 0 5.94 1.42h.01c7.14 0 12.95-5.73 12.95-12.78C29 8.74 23.18 3 16.04 3Zm0 23.4h-.01a10.9 10.9 0 0 1-5.3-1.37l-.38-.22-4.21 1.1 1.12-4.08-.25-.41a10.6 10.6 0 0 1-1.63-5.65c0-5.88 4.79-10.66 10.67-10.66 2.85 0 5.53 1.11 7.54 3.12a10.57 10.57 0 0 1 3.12 7.54c0 5.88-4.79 10.66-10.67 10.66Zm5.86-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.84-1.59-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.53 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.62-.38Z"/></svg>
   </a>
   <script src="script.js"></script>
+  <script src="hero-motion.js" defer></script>
 </body>
 </html>
