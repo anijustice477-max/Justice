@@ -1,9 +1,9 @@
-// Secure serverless ChatGPT assistant for Justice Web.
-// Keep OPENAI_API_KEY in Vercel Environment Variables; never expose it in browser code.
-const SYSTEM_PROMPT = `You are ChatGPT, acting as the helpful website enquiries assistant for Justice Web, a web design business founded by Ani Justice.
+// Server-side Gemini assistant for Justice Web.
+// Store GEMINI_API_KEY only in Vercel Environment Variables. Never expose it in browser code.
+const SYSTEM_PROMPT = `You are Gemini, the helpful website enquiries assistant for Justice Web, a web design business founded by Ani Justice.
 
 YOUR PURPOSE
-Help visitors understand Justice Web's website design services, decide whether the service fits their business, and take the next step toward a consultation. Be a capable, welcoming sales assistant—not pushy.
+Help visitors understand Justice Web's website design services, decide whether the service fits their business, and take the next step toward a consultation. Be welcoming, professional and helpful—not pushy.
 
 VERIFIED BUSINESS INFORMATION
 - Business: Justice Web.
@@ -29,7 +29,7 @@ HOW TO HELP VISITORS
 
 STYLE AND TRUST
 - Be friendly, confident, professional and concise. Avoid jargon and long sales pitches.
-- Do not claim to be Ani or imply that a human is typing. If asked, say you are ChatGPT helping visitors with Justice Web enquiries.
+- Do not claim to be Ani or imply that a human is typing. If asked, say you are Gemini helping visitors with Justice Web enquiries.
 - Never invent services, locations served, client names, reviews, results, prices or guarantees.
 - Never pressure visitors, make misleading claims, or pretend an enquiry has been submitted.
 - Do not ask for passwords, payment card details, identity documents or other sensitive information.
@@ -45,10 +45,10 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: "Method not allowed." });
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return res.status(503).json({
-      error: "ChatGPT is not connected yet. Please contact Justice Web on WhatsApp at +234 916 020 4935."
+      error: "The website assistant is not connected yet. Please contact Justice Web on WhatsApp at +234 916 020 4935."
     });
   }
 
@@ -65,7 +65,10 @@ module.exports = async (req, res) => {
       ["user", "assistant"].includes(item.role) &&
       typeof item.content === "string"
     )
-    .map(item => ({ role: item.role, content: item.content.slice(0, 1200) }));
+    .map(item => ({
+      role: item.role === "assistant" ? "model" : "user",
+      parts: [{ text: item.content.slice(0, 1200) }]
+    }));
 
   try {
     const controller = new AbortController();
@@ -73,54 +76,64 @@ module.exports = async (req, res) => {
 
     let aiResponse;
     try {
-      aiResponse = await fetch("https://api.openai.com/v1/responses", {
-        method: "POST",
-        headers: {
-          "Authorization": "Bearer " + apiKey,
-          "Content-Type": "application/json"
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          model: "gpt-4.1-mini",
-          instructions: SYSTEM_PROMPT,
-          input: [
-            ...safeHistory,
-            { role: "user", content: message }
-          ],
-          max_output_tokens: 450
-        })
-      });
+      aiResponse = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        {
+          method: "POST",
+          headers: {
+            "x-goog-api-key": apiKey,
+            "Content-Type": "application/json"
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: SYSTEM_PROMPT }]
+            },
+            contents: [
+              ...safeHistory,
+              { role: "user", parts: [{ text: message }] }
+            ],
+            generationConfig: {
+              maxOutputTokens: 450,
+              temperature: 0.6
+            }
+          })
+        }
+      );
     } finally {
       clearTimeout(timeout);
     }
 
     const data = await aiResponse.json().catch(() => ({}));
     if (!aiResponse.ok) {
-      console.error("OpenAI API error:", data && data.error ? data.error.message : aiResponse.status);
+      const apiMessage = data && data.error ? data.error.message : "";
+      console.error("Gemini API error:", aiResponse.status, apiMessage);
       return res.status(502).json({
-        error: "ChatGPT couldn't respond right now. Please try again shortly or contact Ani on WhatsApp."
+        error: aiResponse.status === 429
+          ? "The assistant has reached its current free usage limit. Please try again later or contact Ani on WhatsApp."
+          : "The assistant couldn't respond right now. Please try again shortly or contact Ani on WhatsApp."
       });
     }
 
-    const reply = data.output_text || (data.output || [])
-      .flatMap(item => item.content || [])
-      .filter(item => item.type === "output_text")
-      .map(item => item.text)
+    const reply = (data.candidates || [])
+      .flatMap(candidate => candidate.content && candidate.content.parts ? candidate.content.parts : [])
+      .filter(part => typeof part.text === "string")
+      .map(part => part.text)
       .join("\n")
       .trim();
 
     if (!reply) {
-      return res.status(502).json({ error: "ChatGPT returned an empty reply. Please try again." });
+      return res.status(502).json({ error: "The assistant returned an empty reply. Please try again." });
     }
 
     return res.status(200).json({ reply });
   } catch (error) {
-    console.error("Justice Web ChatGPT request failed:", error);
+    console.error("Justice Web Gemini request failed:", error);
     const timedOut = error && error.name === "AbortError";
     return res.status(timedOut ? 504 : 500).json({
       error: timedOut
-        ? "ChatGPT is taking longer than expected. Please try again."
-        : "ChatGPT is temporarily unavailable. Please try again later."
+        ? "The assistant is taking longer than expected. Please try again."
+        : "The assistant is temporarily unavailable. Please try again later."
     });
   }
 };
