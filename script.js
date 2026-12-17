@@ -91,6 +91,9 @@
         `Business email: ${fields.get("email")}`,
         `Company: ${fields.get("company") || "Not provided"}`,
         `Business type: ${fields.get("project_type")}`,
+        `Current website: ${fields.get("current_website") || "Not provided"}`,
+        `Budget: ${fields.get("budget") || "Not specified"}`,
+        `Preferred start: ${fields.get("timeline") || "Not specified"}`,
         `Goals: ${fields.get("message")}`
       ].join("\n");
       const whatsappUrl = "https://wa.me/2349160204935?text=" + encodeURIComponent(message);
