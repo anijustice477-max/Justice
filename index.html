@@ -35,6 +35,7 @@
   </script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="hero-motion.css">
+  <link rel="stylesheet" href="aeris-dive.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -100,6 +101,17 @@
       </div>
     </section>
 
+
+    <section class="aeris-dive" id="aeris-dive" aria-label="AERIS Sky Homes immersive architectural journey" tabindex="0">
+      <div class="aeris-visual"><canvas id="aeris-canvas" aria-label="Continuous zoom through 33 connected luxury architecture photographs"></canvas><img class="aeris-fallback" id="aeris-fallback" alt="Luxury rooftop pool at golden hour" hidden></div>
+      <div class="aeris-loader" id="aeris-loader"><div class="aeris-loader-word">AERIS</div><div class="aeris-loader-track"><span id="aeris-progress"></span></div><small><span id="aeris-percent">0%</span> · PREPARING THE JOURNEY</small></div>
+      <nav class="aeris-nav" aria-label="AERIS experience navigation"><div class="aeris-nav-group"><a href="#aeris-dive">Find Your Sky</a><a href="#contact">Get in Touch</a></div><div class="aeris-nav-group"><a href="#portfolio">Global Residences</a><a href="#portfolio">View Projects</a></div></nav>
+      <div class="aeris-wordmark"><strong>AERIS</strong><span>SKY HOMES</span></div>
+      <div class="aeris-copy"><div class="aeris-chapter" id="aeris-chapter">01 · THE TOWER</div><h2 class="aeris-headline" id="aeris-headline"><span>Fall Into</span><span>the Sky</span></h2></div>
+      <div class="aeris-cards"><button class="aeris-next-card" id="aeris-next-card" type="button"><img id="aeris-next-thumb" alt=""><span class="aeris-next-copy"><small>NEXT</small><strong id="aeris-next-title">Infinity Pool</strong><span id="aeris-next-line">Heated, 25 m, level 52</span></span><span class="aeris-next-arrow" aria-hidden="true">→</span></button><div class="aeris-height-card"><span class="aeris-height-number"><span id="aeris-height">212</span><small> m</small></span><span>above sea level</span></div></div>
+      <div class="aeris-ruler" aria-hidden="true"><span class="aeris-ruler-tick" style="top:0%"></span><span class="aeris-ruler-label" style="top:0%">240 m</span><span class="aeris-ruler-tick" style="top:25%"></span><span class="aeris-ruler-label" style="top:25%">180 m</span><span class="aeris-ruler-tick" style="top:50%"></span><span class="aeris-ruler-label" style="top:50%">120 m</span><span class="aeris-ruler-tick" style="top:75%"></span><span class="aeris-ruler-label" style="top:75%">60 m</span><span class="aeris-ruler-tick" style="top:100%"></span><span class="aeris-ruler-label" style="top:100%">0 m</span><i class="aeris-ruler-dot" id="aeris-height-dot"></i></div>
+      <div class="aeris-hint" id="aeris-scroll-hint"><span class="aeris-mouse"></span><span>SCROLL TO DIVE IN</span></div><button class="aeris-pause" id="aeris-pause" type="button" aria-label="Pause or resume motion">Ⅱ</button>
+    </section>
     <section class="marquee-strip" aria-label="Justice Web services">
       <div class="marquee-track">
         <div class="marquee-group">
@@ -563,5 +575,6 @@
   </a>
   <script src="script.js"></script>
   <script src="hero-motion.js" defer></script>
+  <script src="aeris-dive.js" defer></script>
 </body>
 </html>
